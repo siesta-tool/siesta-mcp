@@ -1,0 +1,17 @@
+# Files left out of the Claude Desktop bundle (mcpb pack). uv installs the dependencies from
+# pyproject.toml when the bundle starts.
+.git/
+.github/
+tests/
+scripts/
+Dockerfile
+.dockerignore
+server.json
+*.mcpb
+**/__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/

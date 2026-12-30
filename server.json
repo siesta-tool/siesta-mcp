@@ -1,0 +1,61 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.siesta-tool/siesta",
+  "title": "Siesta",
+  "description": "Query, mine and analyse event logs at scale: patterns, rules, bottlenecks, process models",
+  "repository": {
+    "url": "https://github.com/siesta-tool/siesta-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://siesta-tool.github.io",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "siesta-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "SIESTA_URL",
+          "description": "URL of the Siesta REST API",
+          "default": "http://localhost:8000",
+          "format": "string"
+        },
+        {
+          "name": "SIESTA_MCP_TOOLSETS",
+          "description": "Toolsets to expose: core, ingest, pipelines, admin (destructive), or all",
+          "default": "core,ingest,pipelines",
+          "format": "string"
+        },
+        {
+          "name": "SIESTA_MCP_READ_ONLY",
+          "description": "Expose only the tools that change nothing",
+          "default": "false",
+          "format": "boolean"
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/balaktsis/siesta-mcp:0.1.0",
+      "transport": { "type": "stdio" },
+      "runtimeArguments": [
+        { "type": "named", "name": "-i", "value": "" }
+      ],
+      "packageArguments": [
+        { "type": "positional", "value": "siesta-mcp" },
+        { "type": "named", "name": "--transport", "value": "stdio" }
+      ],
+      "environmentVariables": [
+        {
+          "name": "SIESTA_URL",
+          "description": "URL of the Siesta REST API, as seen from the container",
+          "default": "http://host.docker.internal:8000",
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

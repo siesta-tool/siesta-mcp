@@ -1,0 +1,226 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "siesta-mcp",
+  "display_name": "Siesta",
+  "version": "0.1.0",
+  "description": "Index, query, mine and analyse event logs at scale with a running Siesta (process mining on Apache Spark).",
+  "long_description": "Connects Claude to a running [Siesta](https://github.com/siesta-tool/siesta) server. Index event logs (CSV, XES, JSON) and ask about them: find traces that match a pattern, mine the process rules (Declare constraints), find bottlenecks, loops and deviations, compare groups of traces, discover a process model, and set up monitoring pipelines that raise alerts.\n\nSiesta itself must be running and reachable at the URL you set below (see its quick start). The extension needs no Spark or Java of its own.\n\nDeleting logs and pipelines is off by default: add `admin` to the toolsets to allow it.",
+  "author": {
+    "name": "Siesta",
+    "url": "https://github.com/siesta-tool"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siesta-tool/siesta-mcp"
+  },
+  "homepage": "https://siesta-tool.github.io",
+  "documentation": "https://github.com/siesta-tool/siesta-mcp#readme",
+  "support": "https://github.com/siesta-tool/siesta-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/siesta_mcp/__main__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--no-dev",
+        "siesta-mcp"
+      ],
+      "env": {
+        "SIESTA_URL": "${user_config.siesta_url}",
+        "SIESTA_NAMESPACE": "${user_config.namespace}",
+        "SIESTA_MCP_TOOLSETS": "${user_config.toolsets}",
+        "SIESTA_MCP_READ_ONLY": "${user_config.read_only}",
+        "SIESTA_MCP_FILE_ROOTS": "${user_config.file_root}",
+        "SIESTA_ADMIN_TOKEN": "${user_config.admin_token}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "siesta_status",
+      "description": "Siesta status"
+    },
+    {
+      "name": "siesta_list_logs",
+      "description": "List logs"
+    },
+    {
+      "name": "siesta_describe_log",
+      "description": "Describe a log"
+    },
+    {
+      "name": "siesta_run_sql",
+      "description": "Run SQL on a log"
+    },
+    {
+      "name": "siesta_detect_pattern",
+      "description": "Find traces matching a pattern"
+    },
+    {
+      "name": "siesta_pattern_statistics",
+      "description": "Statistics of a pattern's activity pairs"
+    },
+    {
+      "name": "siesta_explore_next",
+      "description": "What follows a pattern"
+    },
+    {
+      "name": "siesta_mine_constraints",
+      "description": "Mine process rules (Declare constraints)"
+    },
+    {
+      "name": "siesta_find_bottlenecks",
+      "description": "Find bottlenecks"
+    },
+    {
+      "name": "siesta_activity_durations",
+      "description": "Durations of activities or traces"
+    },
+    {
+      "name": "siesta_detect_loops",
+      "description": "Detect loops and rework"
+    },
+    {
+      "name": "siesta_directly_follows",
+      "description": "Directly-follows relations"
+    },
+    {
+      "name": "siesta_attribute_deviations",
+      "description": "Find anomalous attribute values"
+    },
+    {
+      "name": "siesta_temporal_deviations",
+      "description": "Timing that separates two groups"
+    },
+    {
+      "name": "siesta_compare_groups",
+      "description": "Compare two groups of traces"
+    },
+    {
+      "name": "siesta_discover_process_model",
+      "description": "Discover a process model"
+    },
+    {
+      "name": "siesta_index_log",
+      "description": "Index an event log file"
+    },
+    {
+      "name": "siesta_generate_log",
+      "description": "Generate a synthetic event log"
+    },
+    {
+      "name": "siesta_list_tasks",
+      "description": "List Siesta tasks"
+    },
+    {
+      "name": "siesta_check_task",
+      "description": "Check a Siesta task"
+    },
+    {
+      "name": "siesta_cancel_task",
+      "description": "Cancel a Siesta task"
+    },
+    {
+      "name": "siesta_pipeline_operators",
+      "description": "Pipeline building blocks"
+    },
+    {
+      "name": "siesta_validate_pipeline",
+      "description": "Validate a pipeline"
+    },
+    {
+      "name": "siesta_save_pipeline",
+      "description": "Create or update a pipeline"
+    },
+    {
+      "name": "siesta_list_pipelines",
+      "description": "List pipelines"
+    },
+    {
+      "name": "siesta_run_pipeline",
+      "description": "Run a pipeline"
+    },
+    {
+      "name": "siesta_pipeline_output",
+      "description": "Read a pipeline output"
+    },
+    {
+      "name": "siesta_list_alerts",
+      "description": "List pipeline alerts"
+    },
+    {
+      "name": "siesta_acknowledge_alert",
+      "description": "Acknowledge an alert"
+    },
+    {
+      "name": "siesta_set_pipeline_enabled",
+      "description": "Enable or disable a pipeline"
+    }
+  ],
+  "tools_generated": true,
+  "prompts_generated": true,
+  "user_config": {
+    "siesta_url": {
+      "type": "string",
+      "title": "Siesta URL",
+      "description": "URL of the Siesta REST API.",
+      "default": "http://localhost:8000",
+      "required": true
+    },
+    "namespace": {
+      "type": "string",
+      "title": "Default namespace",
+      "description": "Storage namespace used when a request names none.",
+      "default": "siesta"
+    },
+    "toolsets": {
+      "type": "string",
+      "title": "Toolsets",
+      "description": "Comma-separated, among core, ingest, pipelines and admin, or all. admin adds the tools that delete logs and pipelines.",
+      "default": "core,ingest,pipelines"
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only",
+      "description": "Expose only the tools that change nothing: no indexing, generation or pipeline changes.",
+      "default": false
+    },
+    "file_root": {
+      "type": "directory",
+      "title": "Folder of event logs",
+      "description": "If set, the index tool reads files only from this folder. If empty, it may read any file you can read.",
+      "default": ""
+    },
+    "admin_token": {
+      "type": "string",
+      "title": "Admin token",
+      "description": "Siesta's admin token, if your Siesta requires one for administrative requests. Leave empty otherwise.",
+      "default": "",
+      "sensitive": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  },
+  "keywords": [
+    "process mining",
+    "event logs",
+    "spark",
+    "declare",
+    "bpmn",
+    "analytics"
+  ],
+  "license": "MIT"
+}

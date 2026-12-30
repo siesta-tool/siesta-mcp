@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "siesta-mcp"
+version = "0.1.0"
+description = "MCP server for Siesta: index, query, mine and analyse event logs from LLM agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Datalab, Aristotle University of Thessaloniki" }]
+keywords = ["mcp", "model-context-protocol", "process-mining", "event-logs", "siesta", "llm", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+# Only the MCP SDK and an HTTP client: the server talks to a running Siesta over its REST API
+# and never imports Siesta itself (no Spark, no Java).
+dependencies = [
+    "mcp>=2.4,<3",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "anyio>=4.9"]
+
+[project.scripts]
+siesta-mcp = "siesta_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://siesta-tool.github.io"
+Repository = "https://github.com/siesta-tool/siesta-mcp"
+Issues = "https://github.com/siesta-tool/siesta-mcp/issues"
+Siesta = "https://github.com/siesta-tool/siesta"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/siesta_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
