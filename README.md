@@ -162,42 +162,10 @@ Every option has an environment variable. `siesta-mcp --help` lists them all.
 ## Compatibility
 
 The server speaks MCP through the official Python SDK (v2). It supports the 2026-07-28 protocol
-and earlier revisions. It talks to Siesta API **1.x**: at the first call, it reads
-`api_version` from `/health` and refuses another major version.
+and earlier revisions. It needs a Siesta release that serves API **1.x**, from Siesta v4.2.0
+on: at the first call, it reads `api_version` from `/health` and refuses another major version.
 
 ## Development
 
-```bash
-pip install -e ".[test]"
-python -m pytest tests                           # against a fake Siesta; no Spark needed
-npx @modelcontextprotocol/inspector siesta-mcp   # try the tools by hand
-```
-
-### Keeping up with Siesta's API
-
-The server is built against Siesta's API contract, the `openapi.json` of the
-[Siesta repository](https://github.com/siesta-tool/siesta). A pinned copy lives in
-`tests/openapi.json`:
-
-- `tests/test_contract.py` checks every operation and field a tool uses against it, and the
-  fake Siesta checks every request the tests send;
-- CI also runs the tests against `openapi.json` on Siesta's `main` branch, on every pull request
-  and every week, so that a change of the API that breaks a tool shows up before Siesta releases
-  it;
-- Siesta's own CI runs the published `siesta-mcp` against its real router and task manager.
-
-When the API changes, update the tools, then refresh the pinned copy:
-
-```bash
-scripts/sync-openapi.sh            # from main, or: scripts/sync-openapi.sh <tag or commit>
-python -m pytest tests
-SIESTA_OPENAPI=/path/to/openapi.json python -m pytest tests   # any other copy
-```
-
-To add a tool, write it in `src/siesta_mcp/tools/`:
-
-- register it with `reg.tool(...)`, naming its toolset, its annotations and the REST fields it
-  `uses`;
-- describe it for an agent: what it answers, when to use it, and what to call next;
-- return `respond(...)`, so that its size stays bounded;
-- raise `ToolError` with a message that says how to fix the call.
+To work on siesta-mcp, test it, keep it in step with Siesta's API, or make a siesta-mcp release,
+see [CONTRIBUTING.md](https://github.com/siesta-tool/siesta-mcp/blob/main/CONTRIBUTING.md).
